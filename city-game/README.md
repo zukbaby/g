@@ -8,6 +8,7 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 ## Current playable features
 - Interactive Adventurer Bag panel showing equipped weapon, attack power, healing tonic count, coins, level, treasure progress and raider progress; press BAG / GEAR or the I key to open it. The bag pauses gameplay while open.
 - Weapon progression: buy the Iron Sword from the inventory for 120 coins, then equip it. It raises normal sword damage from 20 to 30 and improves Wind Slash damage; ownership and equipped weapon are saved locally.
+- Armor progression: buy Traveler Armor from the inventory for 100 coins, then equip it for +30 maximum HP and reduced damage from raiders and the Iron Warden. Armor ownership, equipped state and current HP are saved locally.
 - 3D island environment with ocean, beach edge, grass, palm trees, roads and a small harbor village.
 - Original stylized 3D player, villagers and Rogue Raider enemies.
 - Third-person follow camera and touch joystick; WASD / arrow-key movement for desktop testing.
@@ -40,6 +41,8 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 - Minimap: top-down island radar at the lower-right of the screen; player is centered.
 
 ## Development status
+Build 1.1 adds equipable Traveler Armor with a 130 HP maximum and incoming-damage reduction, alongside the existing weapon progression. This remains a browser prototype; no Android APK or online multiplayer is available yet.
+
 This is an early single-player browser prototype, not a finished game and not an Android APK. The current character meshes are simple 3D placeholders and do not yet match the user's requested reference body style. The reference image needs to be supplied again before that exact body design can be implemented. The character meshes remain placeholders and do not yet match the requested reference body style. Terrain and building collision are still basic. Weapon swapping, gear stats, additional bosses, boats, multiple islands, multiplayer, server-backed accounts, secure admin tools and platform-compliant purchases are not implemented yet.
 
 ## Roadmap
