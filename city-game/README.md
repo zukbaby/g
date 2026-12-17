@@ -12,6 +12,7 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 - Basic walk-cycle animation for the player's legs and body.
 - Wandering villagers and NPC interaction, including Captain Rhea's starter quest and Milo the trader greeting.
 - Raiders that pursue the player and cause damage at close range.
+- Rogue Raider health bars appear overhead when enemies are nearby and update as they take damage.
 - Building collision so the player cannot walk through village houses.
 - A coin-based healing tonic from Milo's shop.
 - Four hidden treasure chests around the island; opening one grants coins and energy, and opened chests stay collected after reload.
