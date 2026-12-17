@@ -10,11 +10,33 @@ const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.8});const box=
 const sea=new THREE.Mesh(new THREE.PlaneGeometry(230,230),mat(0x367fa7));sea.rotation.x=-Math.PI/2;sea.position.y=-.35;scene.add(sea);
 const island=new THREE.Mesh(new THREE.CylinderGeometry(67,70,2,64),mat(0xd9bd82));island.position.y=-.05;island.receiveShadow=true;scene.add(island);
 const grass=new THREE.Mesh(new THREE.CylinderGeometry(62,65,1.5,64),mat(0x579b60));grass.position.y=.85;grass.receiveShadow=true;scene.add(grass);
-for(let i=0;i<24;i++){let a=i/24*Math.PI*2,r=59+(i%3)*2,x=Math.cos(a)*r,z=Math.sin(a)*r;const palm=box(.45,4,.45,x,2.8,z,0x80543a);const crown=new THREE.Mesh(new THREE.SphereGeometry(2.4,8,7),mat(0x267348));crown.position.set(x,5.3,z);scene.add(crown)}
+for(let i=0;i<24;i++){let a=i/24*Math.PI*2,r=59+(i%3)*2,x=Math.cos(a)*r,z=Math.sin(a)*r;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.28,.48,5.6,7),mat(0x80543a));trunk.position.set(x,3.4,z);trunk.rotation.z=Math.sin(a)*.12;trunk.castShadow=true;scene.add(trunk);for(let j=0;j<7;j++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,8,6),mat(j%2?0x287a45:0x398b4c));leaf.scale.set(2.4,.13,.52);leaf.position.set(x+Math.cos(j/7*Math.PI*2)*1.25,6.15+Math.sin(j*.8)*.12,z+Math.sin(j/7*Math.PI*2)*1.25);leaf.rotation.y=-j/7*Math.PI*2;leaf.rotation.z=Math.cos(j/7*Math.PI*2)*.22;scene.add(leaf)}}
 // winding roads and village buildings
 box(12,.12,95,0,1.65,0,0xb7a27b);box(85,.12,10,0,1.67,0,0xb7a27b);
 const buildings=[[-13, -12,10,8,0xd77b54,'INN'],[14,-13,9,9,0x888fc0,'SHOP'],[-14,13,11,9,0xc79b5b,'GUILD'],[14,13,9,8,0xb96f60,'DOCK HOUSE']];
 for(const [x,z,w,h,c,n] of buildings){box(w,h,8,x,h/2+1.6,z,c);box(w+1,.8,9,x,h+1.6,z,0x49384a);box(1.8,3,.25,x,3.1,z+4.1,0x553d37);for(let j=-1;j<=1;j+=2)box(1.5,1.5,.2,x+j*w*.28, h*.65+1.6,z+4.12,0x8bd2e4)}
+
+// Harbor expansion: timber pier, lanterns, cargo and a moored pirate ship.
+const dock=new THREE.Group();scene.add(dock);
+for(let z=45;z<=70;z+=2.25){const plank=new THREE.Mesh(new THREE.BoxGeometry(8,.28,2.05),mat(z%4<2?0x9a6741:0xb17b4b));plank.position.set(0,1.48,z);plank.castShadow=true;plank.receiveShadow=true;dock.add(plank)}
+for(const x of [-3.65,3.65]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.28,.55,25),mat(0x70452f));rail.position.set(x,1.85,57.5);dock.add(rail);for(let z=46;z<=69;z+=4){const post=new THREE.Mesh(new THREE.BoxGeometry(.42,1.2,.42),mat(0x68432e));post.position.set(x,1.95,z);dock.add(post)}}
+for(const x of [-3.4,3.4])for(const z of [49,65]){const crate=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.35,1.5),mat(0x986039));crate.position.set(x,2.15,z);dock.add(crate);const strap=new THREE.Mesh(new THREE.BoxGeometry(1.55,1.42,.12),mat(0xd3a45d));strap.position.set(x,2.15,z+.77);dock.add(strap)}
+for(const z of [51,64]){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.14,3.8,8),mat(0x493a32));pole.position.set(4.8,3.25,z);dock.add(pole);const lamp=new THREE.Mesh(new THREE.BoxGeometry(.65,.72,.65),new THREE.MeshStandardMaterial({color:0xffd77a,emissive:0xffb347,emissiveIntensity:.65}));lamp.position.set(4.8,5.2,z);dock.add(lamp)}
+const ship=new THREE.Group();ship.position.set(0,0,82);scene.add(ship);
+const hull=new THREE.Mesh(new THREE.BoxGeometry(9,2.2,23),mat(0x583b2b));hull.position.y=1.2;hull.castShadow=true;ship.add(hull);
+const deck=new THREE.Mesh(new THREE.BoxGeometry(8.7,.35,21.8),mat(0xb17a45));deck.position.y=2.42;ship.add(deck);
+for(const x of [-4.35,4.35]){const side=new THREE.Mesh(new THREE.BoxGeometry(.42,1.65,22.5),mat(0x70452e));side.position.set(x,2.55,0);ship.add(side);for(let z=-9;z<=9;z+=3){const railPost=new THREE.Mesh(new THREE.BoxGeometry(.3,.65,.3),mat(0x9c6c3e));railPost.position.set(x,3.55,z);ship.add(railPost)}}
+const mast=new THREE.Mesh(new THREE.CylinderGeometry(.32,.42,17,10),mat(0x69452e));mast.position.set(0,10.9,-1);ship.add(mast);
+const sail=new THREE.Mesh(new THREE.PlaneGeometry(8.5,9.5),new THREE.MeshStandardMaterial({color:0xf1e8cf,side:THREE.DoubleSide,roughness:.95}));sail.position.set(0,11.1,-.8);ship.add(sail);
+const sail2=new THREE.Mesh(new THREE.PlaneGeometry(5.4,5.5),new THREE.MeshStandardMaterial({color:0xe9dfc5,side:THREE.DoubleSide}));sail2.position.set(0,5.9,-.8);ship.add(sail2);
+const flag=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.5),new THREE.MeshStandardMaterial({color:0x24232a,side:THREE.DoubleSide}));flag.position.set(0,19.5,-1);ship.add(flag);
+const skull=new THREE.Mesh(new THREE.SphereGeometry(.42,8,8),mat(0xf3ead7));skull.position.set(0,19.55,-.96);ship.add(skull);
+const cabin=new THREE.Mesh(new THREE.BoxGeometry(5,2.7,4.2),mat(0x8b5734));cabin.position.set(0,3.9,7);ship.add(cabin);
+for(let i=0;i<3;i++){const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,1.2,10),mat(0x81502f));barrel.position.set(-2.4+i*2.4,3.2,3.5);ship.add(barrel)}
+// Shoreline boulders and small grass tufts add depth to the island edge.
+for(let i=0;i<42;i++){const a=i/42*Math.PI*2,r=54+(i%4)*1.8;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.8+(i%3)*.25,0),mat(i%2?0x8c8b7d:0xaaa18b));rock.position.set(Math.cos(a)*r,1.35,Math.sin(a)*r);rock.scale.y=.7;rock.rotation.set(i*.4,i*.7,i*.2);scene.add(rock)}
+// Market awnings and readable storefront signboards.
+for(const [x,z,w,c,label] of [[-13,-12,7,0xd74e45,'TAVERN'],[14,-13,6,0x2f83ba,'SUPPLIES'],[-14,13,7,0x3d9466,'QUESTS'],[14,13,6,0xb97842,'HARBOR']]){const awning=new THREE.Mesh(new THREE.BoxGeometry(w, .35,1.5),mat(c));awning.position.set(x,4.3,z+4.65);scene.add(awning);const sign=new THREE.Mesh(new THREE.BoxGeometry(w*.72,.8,.18),mat(0x243b53));sign.position.set(x,5.35,z+4.25);scene.add(sign)}
 function character(x,z,coat,hair){
 const g=new THREE.Group(),skin=0xd9a17d;
 const cube=(w,h,d,color)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));
