@@ -6,6 +6,7 @@ This project folder contains the playable 3D anime-inspired RPG prototype. It is
 Open `index.html` in a modern mobile browser with an internet connection. Three.js is loaded from a CDN, so the browser needs internet access. No APK has been built yet.
 
 ## Current playable features
+- Three Raider classes: quick, lighter Scouts; balanced Guards; and slower, tougher Brutes. Each class has its own health pool, movement speed, contact damage, size and overhead health-bar label.
 - Interactive Adventurer Bag panel showing equipped weapon, attack power, healing tonic count, coins, level, treasure progress and raider progress; press BAG / GEAR or the I key to open it. The bag pauses gameplay while open.
 - Weapon progression: buy the Iron Sword from the inventory for 120 coins, then equip it. It raises normal sword damage from 20 to 30 and improves Wind Slash damage; ownership and equipped weapon are saved locally.
 - Armor progression: buy Traveler Armor from the inventory for 100 coins, then equip it for +30 maximum HP and reduced damage from raiders and the Iron Warden. Armor ownership, equipped state and current HP are saved locally.
@@ -43,7 +44,7 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 - Minimap: top-down island radar at the lower-right of the screen; player is centered.
 
 ## Development status
-Build 1.3 adds XP-based level progression. Build 1.2 added collectible, save-persistent enemy loot drops. Build 1.1 added equipable Traveler Armor with a 130 HP maximum and incoming-damage reduction, alongside the existing weapon progression. This remains a browser prototype; no Android APK or online multiplayer is available yet.
+Build 1.4 adds three distinct Raider enemy classes with different health, speed, damage and size. Build 1.3 adds XP-based level progression. Build 1.2 added collectible, save-persistent enemy loot drops. Build 1.1 added equipable Traveler Armor with a 130 HP maximum and incoming-damage reduction, alongside the existing weapon progression. This remains a browser prototype; no Android APK or online multiplayer is available yet.
 
 This is an early single-player browser prototype, not a finished game and not an Android APK. The current character meshes are simple 3D placeholders and do not yet match the user's requested reference body style. The reference image needs to be supplied again before that exact body design can be implemented. The character meshes remain placeholders and do not yet match the requested reference body style. Terrain and building collision are still basic. Weapon swapping, gear stats, additional bosses, boats, multiple islands, multiplayer, server-backed accounts, secure admin tools and platform-compliant purchases are not implemented yet.
 
