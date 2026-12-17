@@ -6,6 +6,7 @@ This project folder contains the playable 3D anime-inspired RPG prototype. It is
 Open `index.html` in a modern mobile browser with an internet connection. Three.js is loaded from a CDN, so the browser needs internet access. No APK has been built yet.
 
 ## Current playable features
+- Interactive Adventurer Bag panel showing equipped Rookie Sword, healing tonic count, coins, level, treasure progress and raider progress; press BAG / GEAR or the I key to open it. The bag pauses gameplay while open.
 - 3D island environment with ocean, beach edge, grass, palm trees, roads and a small harbor village.
 - Original stylized 3D player, villagers and Rogue Raider enemies.
 - Third-person follow camera and touch joystick; WASD / arrow-key movement for desktop testing.
@@ -32,6 +33,7 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 - Special skill: WIND SLASH.
 - Sprint: RUN: OFF / RUN: ON (uses energy while moving).
 - Healing tonic: USE TONIC (consumes one stored tonic and restores up to 45 HP).
+- Inventory: BAG / GEAR button or I key; Escape or CLOSE BAG closes it.
 - Minimap: top-down island radar at the lower-right of the screen; player is centered.
 
 ## Development status
