@@ -6,6 +6,8 @@ This project folder contains the playable 3D anime-inspired RPG prototype. It is
 Open `index.html` in a modern mobile browser with an internet connection. Three.js is loaded from a CDN, so the browser needs internet access. No APK has been built yet.
 
 ## Current playable features
+- One Piece direction reset (Build 1.9): the HUD and project identity now identify the Grand Line adventure, and the first named Devil Fruit move, Gum-Gum Pistol, replaces the generic Wind Slash button. It uses an extended rubber-arm strike with its own hit range and energy cost.
+- Mobile landscape support (Build 1.9): a fullscreen control requests browser fullscreen and landscape orientation where supported; portrait phones show a rotate-to-landscape prompt, and the HUD/control layout compacts for landscape screens.
 - Crystal Hollow minimap (Build 1.8): entering the cave switches the minimap to a cave layout showing your position, the Guardian, the Ancient Relic and the return portal; it switches back to the island map when you leave.
 - Live objective guidance (Build 1.7): a floating golden 3D marker points toward the current goal. It guides players to Captain Rhea, the nearest active Raider, the Iron Warden, and inside Crystal Hollow to the Guardian, Ancient Relic and return portal. The HUD shows the objective name and approximate distance.
 - Crystal Hollow dungeon: use the glowing blue portal on the island's eastern side to enter a separate crystal cave arena. Explore its cave floor, rock walls and glowing crystal formations, then use the cave portal to return to Dawnreach.
