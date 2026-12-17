@@ -1,36 +1,36 @@
-# Anime World — 2D Open-World RPG Prototype
+# Anime World — 3D Open-World RPG Prototype
 
-This project folder contains the first playable 2D anime-inspired RPG prototype. It is intentionally isolated from the repository's unrelated root files.
+This project folder contains the playable 3D anime-inspired RPG prototype. It is isolated from the repository's unrelated projects.
 
 ## Run on Android
-Open `index.html` in a modern mobile browser with an internet connection. No build step is required for this browser prototype.
+Open `index.html` in a modern mobile browser with an internet connection. Three.js is loaded from a CDN, so the browser needs internet access. No APK has been built yet.
 
 ## Current playable features
-- Large scrolling island map with ocean, sand, grass, flowers, trees, rocks and a small village.
-- Original anime-inspired player and NPC illustrations drawn directly on a 2D canvas.
-- Touch joystick and on-screen action buttons; keyboard support for desktop testing.
-- Moving villagers with simple wandering behavior and NPC interaction.
-- Rogue Raider enemies that pursue the player.
-- Sword attack, wind-slash skill, dodge, health, energy and enemy damage.
-- Starter quest from Captain Rhea; defeat three raiders for a coin reward.
-- Coins, XP, level-ups, basic defeat/respawn behavior.
-- Local browser save for coins, XP, level, quest state and defeated raiders.
+- 3D island environment with ocean, beach edge, grass, palm trees, roads and a small harbor village.
+- Original stylized 3D player, villagers and Rogue Raider enemies.
+- Third-person follow camera and touch joystick; WASD / arrow-key movement for desktop testing.
+- Basic walk-cycle animation for the player's legs and body.
+- Wandering villagers and NPC interaction, including Captain Rhea's starter quest and Milo the trader greeting.
+- Raiders that pursue the player and cause damage at close range.
+- Sword attack, Wind Slash area skill, dodge, health and energy.
+- Coins, level progression, quest progress and respawn penalty.
+- Local browser save for coins, level, quest progress, defeated raiders and player position.
 
 ## Controls
 - Move: touch joystick or WASD / arrow keys.
-- Sword attack: SWORD ATTACK button or Space.
-- Talk / use: TALK / USE button or E.
-- Dodge: DODGE button.
-- Special: WIND SLASH button.
+- Sword attack: SWORD ATTACK.
+- Talk / use: TALK / USE.
+- Dodge: DODGE.
+- Special skill: WIND SLASH.
 
-## Honest development status
-This is an early single-player browser prototype, not a finished large-scale game and not an APK. Character art is original canvas-drawn placeholder art; polished sprite sheets, detailed animation frames, collisions/pathfinding, multiple islands, boats, full inventory/shop, boss encounters, multiplayer, server-backed accounts, secure admin tools and real-money gamepass checkout are not implemented yet.
+## Development status
+This is an early single-player browser prototype, not a finished game and not an Android APK. The current character meshes are simple 3D placeholders and do not yet match the user's requested reference body style. The reference image needs to be supplied again before that exact body design can be implemented. Detailed character meshes, polished animations, terrain/building collision, full inventory and shops, boss encounters, boats, multiple islands, multiplayer, server-backed accounts, secure admin tools and platform-compliant purchases are not implemented yet.
 
 ## Roadmap
-1. Improve character sprite art, frame animations, map collision and NPC navigation.
-2. Expand the first island with interiors, more NPC schedules, enemy types and a boss encounter.
-3. Add full quest chains, inventory, swords, equipment and a shop.
-4. Add additional islands and sailing.
-5. Add original premium classes and connect compliant purchases only after the target publishing platform is selected.
+1. Replace placeholder character meshes with the approved reference body style and add complete movement/combat animations.
+2. Add map collision, improved enemy navigation, and more detailed island environments.
+3. Build inventory, equipment, swords, shops, quest chains and boss encounters.
+4. Add boats and additional islands.
+5. Select a publishing platform before designing compliant premium-class purchases.
 6. Add server-authoritative accounts, multiplayer and owner-only admin permissions.
-7. Package and test for Android.
+7. Package and test the game for Android.
