@@ -14,6 +14,8 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 - Raiders that pursue the player and cause damage at close range.
 - Building collision so the player cannot walk through village houses.
 - A coin-based healing tonic from Milo's shop.
+- Four hidden treasure chests around the island; opening one grants coins and energy, and opened chests stay collected after reload.
+- Dodge cooldown and a brief damage-immunity window so dodging can avoid enemy contact damage.
 - Sword attack, Wind Slash area skill, dodge, health and energy.
 - Coins, level progression, quest progress and respawn penalty.
 - Local browser save for coins, level, quest progress, defeated raiders and player position.
