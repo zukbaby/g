@@ -16,7 +16,8 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 - A coin-based healing tonic from Milo's shop.
 - Four hidden treasure chests around the island; opening one grants coins and energy, and opened chests stay collected after reload.
 - Dodge cooldown and a brief damage-immunity window so dodging can avoid enemy contact damage.
-- Sword attack, Wind Slash area skill, dodge, health and energy.
+- Sword attack, Wind Slash area skill, dodge, sprint toggle, health and energy.
+- Sprint movement is faster but drains energy; energy regenerates while walking or standing.
 - Coins, level progression, quest progress and respawn penalty.
 - Local browser save for coins, level, quest progress, defeated raiders and player position.
 - Quest states for not started, active and completed, including reward claiming if raiders were defeated before speaking to Captain Rhea.
@@ -27,6 +28,7 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 - Talk / use: TALK / USE.
 - Dodge: DODGE.
 - Special skill: WIND SLASH.
+- Sprint: RUN: OFF / RUN: ON (uses energy while moving).
 
 ## Development status
 This is an early single-player browser prototype, not a finished game and not an Android APK. The current character meshes are simple 3D placeholders and do not yet match the user's requested reference body style. The reference image needs to be supplied again before that exact body design can be implemented. Detailed character meshes, polished animations, terrain/building collision, full inventory and shops, boss encounters, boats, multiple islands, multiplayer, server-backed accounts, secure admin tools and platform-compliant purchases are not implemented yet.
