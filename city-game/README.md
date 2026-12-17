@@ -13,6 +13,8 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 - Basic walk-cycle animation for the player's legs, body and arms.
 - Wandering villagers and NPC interaction, including Captain Rhea's starter quest and Milo the trader greeting.
 - Raiders that pursue the player and cause damage at close range.
+- First island boss: the Iron Warden appears after the three-raider quest, waits at the northern shore, has a dedicated boss health bar, follows the player during the encounter and uses a cooldown-based close-range strike. Defeating the Warden grants 400 coins and a level-up.
+- The minimap marks the unlocked Iron Warden with a purple marker; boss health and encounter progress persist in the local save.
 - Rogue Raider health bars appear overhead when enemies are nearby and update as they take damage.
 - Building collision so the player cannot walk through village houses.
 - Healing tonics can be purchased from Milo for 30 coins, stored in the local inventory, and used later to restore up to 45 HP.
@@ -22,13 +24,13 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 - Sprint movement is faster but drains energy; energy regenerates while walking or standing.
 - Live island minimap centered on the player, showing villagers, active raiders and unopened treasure chests.
 - Coins, level progression, quest progress and respawn penalty.
-- Local browser save for coins, level, quest progress, defeated raiders, tonic inventory, opened chests and player position.
+- Local browser save for coins, level, quest progress, defeated raiders, tonic inventory, opened chests, Iron Warden encounter/defeat state and player position.
 - Quest states for not started, active and completed, including reward claiming if raiders were defeated before speaking to Captain Rhea.
 
 ## Controls
 - Move: touch joystick or WASD / arrow keys.
 - Sword attack: SWORD ATTACK.
-- Talk / use: TALK / USE.
+- Talk / use: TALK / USE (speak to Captain Rhea and interact with the Iron Warden at the northern shore after the raider quest).
 - Dodge: DODGE.
 - Special skill: WIND SLASH.
 - Sprint: RUN: OFF / RUN: ON (uses energy while moving).
@@ -37,12 +39,12 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 - Minimap: top-down island radar at the lower-right of the screen; player is centered.
 
 ## Development status
-This is an early single-player browser prototype, not a finished game and not an Android APK. The current character meshes are simple 3D placeholders and do not yet match the user's requested reference body style. The reference image needs to be supplied again before that exact body design can be implemented. Detailed character meshes, polished animations, terrain/building collision, full inventory and shops, boss encounters, boats, multiple islands, multiplayer, server-backed accounts, secure admin tools and platform-compliant purchases are not implemented yet.
+This is an early single-player browser prototype, not a finished game and not an Android APK. The current character meshes are simple 3D placeholders and do not yet match the user's requested reference body style. The reference image needs to be supplied again before that exact body design can be implemented. The character meshes remain placeholders and do not yet match the requested reference body style. Terrain and building collision are still basic. Weapon swapping, gear stats, additional bosses, boats, multiple islands, multiplayer, server-backed accounts, secure admin tools and platform-compliant purchases are not implemented yet.
 
 ## Roadmap
 1. Replace placeholder character meshes with the approved reference body style and add complete movement/combat animations.
 2. Add map collision, improved enemy navigation, and more detailed island environments.
-3. Expand inventory and equipment, add more weapon types, quest chains and boss encounters.
+3. Add weapon swapping and gear stats, more quest chains, additional bosses, boats and new islands.
 4. Add boats and additional islands.
 5. Select a publishing platform before designing compliant premium-class purchases.
 6. Add server-authoritative accounts, multiplayer and owner-only admin permissions.
