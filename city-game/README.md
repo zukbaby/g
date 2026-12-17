@@ -12,9 +12,12 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 - Basic walk-cycle animation for the player's legs and body.
 - Wandering villagers and NPC interaction, including Captain Rhea's starter quest and Milo the trader greeting.
 - Raiders that pursue the player and cause damage at close range.
+- Building collision so the player cannot walk through village houses.
+- A coin-based healing tonic from Milo's shop.
 - Sword attack, Wind Slash area skill, dodge, health and energy.
 - Coins, level progression, quest progress and respawn penalty.
 - Local browser save for coins, level, quest progress, defeated raiders and player position.
+- Quest states for not started, active and completed, including reward claiming if raiders were defeated before speaking to Captain Rhea.
 
 ## Controls
 - Move: touch joystick or WASD / arrow keys.
