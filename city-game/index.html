@@ -4,8 +4,8 @@
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const root=document.querySelector('#game'),scene=new THREE.Scene();scene.background=new THREE.Color(0x8bc9df);scene.fog=new THREE.Fog(0x8bc9df,45,145);
-const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,250);const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;root.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x55705d,2));const sun=new THREE.DirectionalLight(0xffffff,2.3);sun.position.set(-35,55,25);sun.castShadow=true;scene.add(sun);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,260);const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.outputColorSpace=THREE.SRGBColorSpace;root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe7f4ff,0x52604b,1.65));const sun=new THREE.DirectionalLight(0xfff1d6,2.6);sun.position.set(-35,55,25);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.camera.left=-85;sun.shadow.camera.right=85;sun.shadow.camera.top=85;sun.shadow.camera.bottom=-85;sun.shadow.bias=-.00025;scene.add(sun);
 const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.8});const box=(w,h,d,x,y,z,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m};
 const sea=new THREE.Mesh(new THREE.PlaneGeometry(230,230),mat(0x367fa7));sea.rotation.x=-Math.PI/2;sea.position.y=-.35;scene.add(sea);
 const island=new THREE.Mesh(new THREE.CylinderGeometry(67,70,2,64),mat(0xd9bd82));island.position.y=-.05;island.receiveShadow=true;scene.add(island);
@@ -14,7 +14,15 @@ for(let i=0;i<24;i++){let a=i/24*Math.PI*2,r=59+(i%3)*2,x=Math.cos(a)*r,z=Math.s
 // winding roads and village buildings
 box(12,.12,95,0,1.65,0,0xb7a27b);box(85,.12,10,0,1.67,0,0xb7a27b);
 const buildings=[[-13, -12,10,8,0xd77b54,'INN'],[14,-13,9,9,0x888fc0,'SHOP'],[-14,13,11,9,0xc79b5b,'GUILD'],[14,13,9,8,0xb96f60,'DOCK HOUSE']];
-for(const [x,z,w,h,c,n] of buildings){box(w,h,8,x,h/2+1.6,z,c);box(w+1,.8,9,x,h+1.6,z,0x49384a);box(1.8,3,.25,x,3.1,z+4.1,0x553d37);for(let j=-1;j<=1;j+=2)box(1.5,1.5,.2,x+j*w*.28, h*.65+1.6,z+4.12,0x8bd2e4)}
+const signTexture=(label)=>{const cv=document.createElement('canvas');cv.width=512;cv.height=128;const cx=cv.getContext('2d');cx.fillStyle='#14283c';cx.fillRect(0,0,512,128);cx.strokeStyle='#d4b77c';cx.lineWidth=8;cx.strokeRect(8,8,496,112);cx.fillStyle='#f5ead4';cx.font='bold 54px Georgia';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(label,256,65);const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;return tx};
+for(const [x,z,w,h,c,n] of buildings){
+const base=h/2+1.6;box(w,h,8,x,base,z,c);
+const roofMat=mat(0x394453);const roofA=new THREE.Mesh(new THREE.BoxGeometry(w+1.7,.42,5.1),roofMat);roofA.position.set(x, h+2.0,z-1.5);roofA.rotation.z=-.22;roofA.castShadow=true;scene.add(roofA);const roofB=new THREE.Mesh(new THREE.BoxGeometry(w+1.7,.42,5.1),roofMat);roofB.position.set(x,h+2.0,z+1.5);roofB.rotation.z=.22;roofB.castShadow=true;scene.add(roofB);
+box(w+.5,.22,.25,x,2.05,z+4.12,0xead7b4);
+box(1.8,2.9,.3,x,3.05,z+4.12,0x553d37);box(.14,2.9,.12,x-.88,3.05,z+4.3,0xb78a56);box(.14,2.9,.12,x+.88,3.05,z+4.3,0xb78a56);
+for(let j=-1;j<=1;j+=2){const wx=x+j*w*.29;box(1.65,1.8,.22,wx,h*.66+1.6,z+4.1,0x263b4d);box(1.35,1.48,.08,wx,h*.66+1.6,z+4.22,0x85c5d3);box(.12,1.55,.1,wx,h*.66+1.6,z+4.3,0xd8c49c);box(1.5,.12,.1,wx,h*.66+1.6,z+4.3,0xd8c49c)}
+const sign=new THREE.Mesh(new THREE.PlaneGeometry(w*.72,.95),new THREE.MeshBasicMaterial({map:signTexture(n),transparent:false}));sign.position.set(x,h+1.05,z+4.2);scene.add(sign);
+}
 
 // Harbor expansion: timber pier, lanterns, cargo and a moored pirate ship.
 const dock=new THREE.Group();scene.add(dock);
@@ -32,6 +40,9 @@ const sail2=new THREE.Mesh(new THREE.PlaneGeometry(5.4,5.5),new THREE.MeshStanda
 const flag=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.5),new THREE.MeshStandardMaterial({color:0x24232a,side:THREE.DoubleSide}));flag.position.set(0,19.5,-1);ship.add(flag);
 const skull=new THREE.Mesh(new THREE.SphereGeometry(.42,8,8),mat(0xf3ead7));skull.position.set(0,19.55,-.96);ship.add(skull);
 const cabin=new THREE.Mesh(new THREE.BoxGeometry(5,2.7,4.2),mat(0x8b5734));cabin.position.set(0,3.9,7);ship.add(cabin);
+for(const side of [-1,1]){for(let z=-8;z<=8;z+=4){const port=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.09,12),new THREE.MeshStandardMaterial({color:0x1d2d3b,metalness:.65,roughness:.3}));port.rotation.x=Math.PI/2;port.position.set(side*4.42,1.55,z);ship.add(port)}const rope=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,13,6),mat(0x49392d));rope.position.set(side*3.5,10.3,-1);rope.rotation.z=side*.27;ship.add(rope)}
+const crossSpar=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,10,8),mat(0x765033));crossSpar.rotation.z=Math.PI/2;crossSpar.position.set(0,15,-1);ship.add(crossSpar);
+const bowTrim=new THREE.Mesh(new THREE.BoxGeometry(8.8,.14,.18),mat(0xd7b77b));bowTrim.position.set(0,2.15,-11.35);ship.add(bowTrim);
 for(let i=0;i<3;i++){const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,1.2,10),mat(0x81502f));barrel.position.set(-2.4+i*2.4,3.2,3.5);ship.add(barrel)}
 // Shoreline boulders and small grass tufts add depth to the island edge.
 for(let i=0;i<42;i++){const a=i/42*Math.PI*2,r=54+(i%4)*1.8;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.8+(i%3)*.25,0),mat(i%2?0x8c8b7d:0xaaa18b));rock.position.set(Math.cos(a)*r,1.35,Math.sin(a)*r);rock.scale.y=.7;rock.rotation.set(i*.4,i*.7,i*.2);scene.add(rock)}
@@ -39,20 +50,23 @@ for(let i=0;i<42;i++){const a=i/42*Math.PI*2,r=54+(i%4)*1.8;const rock=new THREE
 for(const [x,z,w,c,label] of [[-13,-12,7,0xd74e45,'TAVERN'],[14,-13,6,0x2f83ba,'SUPPLIES'],[-14,13,7,0x3d9466,'QUESTS'],[14,13,6,0xb97842,'HARBOR']]){const awning=new THREE.Mesh(new THREE.BoxGeometry(w, .35,1.5),mat(c));awning.position.set(x,4.3,z+4.65);scene.add(awning);const sign=new THREE.Mesh(new THREE.BoxGeometry(w*.72,.8,.18),mat(0x243b53));sign.position.set(x,5.35,z+4.25);scene.add(sign)}
 function character(x,z,coat,hair){
 const g=new THREE.Group(),skin=0xd9a17d;
-const cube=(w,h,d,color)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));
-const torso=cube(.92,.92,.48,coat);torso.position.y=1.42;torso.castShadow=true;g.add(torso);
-const head=cube(.76,.76,.72,skin);head.position.set(0,2.38,0);head.castShadow=true;g.add(head);
+const cube=(w,h,d,color)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.castShadow=true;m.receiveShadow=true;return m};
+const torso=cube(.92,.92,.48,coat);torso.position.y=1.42;g.add(torso);
+const neck=cube(.27,.22,.28,skin);neck.position.y=1.96;g.add(neck);
+const head=cube(.76,.76,.72,skin);head.position.set(0,2.38,0);g.add(head);
 const hairCap=cube(.82,.25,.78,hair);hairCap.position.set(0,2.83,-.015);g.add(hairCap);
-for(const side of [-1,1]){const lock=cube(.19,.4,.2,hair);lock.position.set(side*.34,2.61,-.18);g.add(lock)}
-for(const side of [-1,1]){const eye=cube(.085,.09,.035,0x20263a);eye.position.set(side*.16,2.4,.37);g.add(eye)}
+for(const side of [-1,1]){const lock=cube(.19,.4,.2,hair);lock.position.set(side*.34,2.61,-.18);g.add(lock);const brow=cube(.16,.055,.045,hair);brow.position.set(side*.16,2.51,.38);g.add(brow);const eye=cube(.085,.095,.045,0x20232a);eye.position.set(side*.16,2.39,.385);g.add(eye)}
+const nose=cube(.1,.12,.12,skin);nose.position.set(0,2.31,.39);g.add(nose);const mouth=cube(.18,.035,.035,0x6f3434);mouth.position.set(0,2.19,.37);g.add(mouth);
+const collarL=cube(.3,.22,.12,0xf0e2c7);collarL.position.set(-.22,1.84,.29);collarL.rotation.z=-.28;g.add(collarL);const collarR=cube(.3,.22,.12,0xf0e2c7);collarR.position.set(.22,1.84,.29);collarR.rotation.z=.28;g.add(collarR);
+const belt=cube(.96,.16,.53,0x49362b);belt.position.y=.98;g.add(belt);const buckle=cube(.2,.2,.08,0xd4ad60);buckle.position.set(0,.98,.3);g.add(buckle);
 const legs=[],armL=new THREE.Group(),armR=new THREE.Group();
-for(const side of [-1,1]){const leg=new THREE.Group();leg.position.set(side*.24,.82,0);const thigh=cube(.36,.78,.42,0x24518a);thigh.position.y=-.39;leg.add(thigh);const shoe=cube(.4,.2,.55,0x332b2a);shoe.position.set(0,-.78,.07);leg.add(shoe);g.add(leg);legs.push(leg)}
+for(const side of [-1,1]){const leg=new THREE.Group();leg.position.set(side*.24,.82,0);const thigh=cube(.36,.78,.42,0x303b4a);thigh.position.y=-.39;leg.add(thigh);const shoe=cube(.4,.2,.55,0x332b2a);shoe.position.set(0,-.78,.07);leg.add(shoe);g.add(leg);legs.push(leg)}
 for(const [arm,side] of [[armL,-1],[armR,1]]){arm.position.set(side*.59,1.78,0);const upper=cube(.32,.82,.38,coat);upper.position.y=-.4;arm.add(upper);const hand=cube(.31,.27,.34,skin);hand.position.set(0,-.91,.025);arm.add(hand);g.add(arm)}
 g.userData.legs=legs;g.userData.body=torso;g.userData.head=head;g.userData.armL=armL;g.userData.armR=armR;g.userData.walkPhase=Math.random()*6;g.userData.baseCoat=coat;scene.add(g);g.position.set(x,1.6,z);return g}
 
 const player=character(0,18,0xc9363f,0x202020);
 // Luffy-inspired blocky pirate avatar accessories.
-const strawHat=new THREE.Group();const hatBrim=new THREE.Mesh(new THREE.CylinderGeometry(.67,.67,.11,12),mat(0xe7bd59));hatBrim.position.y=2.94;strawHat.add(hatBrim);const hatCrown=new THREE.Mesh(new THREE.CylinderGeometry(.37,.42,.42,10),mat(0xe7bd59));hatCrown.position.y=3.19;strawHat.add(hatCrown);const hatBand=new THREE.Mesh(new THREE.CylinderGeometry(.425,.425,.075,10),mat(0xb52c35));hatBand.position.y=3.08;strawHat.add(hatBand);player.add(strawHat);const sash=new THREE.Mesh(new THREE.BoxGeometry(.98,.13,.52),mat(0xf1cf55));sash.position.set(0,1.02,0);player.add(sash);
+const strawHat=new THREE.Group();const hatBrim=new THREE.Mesh(new THREE.CylinderGeometry(.67,.67,.11,12),mat(0xe7bd59));hatBrim.position.y=2.94;strawHat.add(hatBrim);const hatCrown=new THREE.Mesh(new THREE.CylinderGeometry(.37,.42,.42,10),mat(0xe7bd59));hatCrown.position.y=3.19;strawHat.add(hatCrown);const hatBand=new THREE.Mesh(new THREE.CylinderGeometry(.425,.425,.075,10),mat(0xb52c35));hatBand.position.y=3.08;strawHat.add(hatBand);player.add(strawHat);const sash=new THREE.Mesh(new THREE.BoxGeometry(.98,.13,.52),mat(0xf1cf55));sash.position.set(0,1.02,0);player.add(sash);const scar=new THREE.Mesh(new THREE.BoxGeometry(.28,.045,.025),mat(0x873c35));scar.position.set(.18,2.25,.38);scar.rotation.z=-.22;player.add(scar);
 let hp=100,maxHp=100,energy=50,coins=100,level=1,xp=0,quest=0,defeated=0,toastTime=0,potions=0,swingTimer=0,bossHp=260,bossStarted=false,bossDefeated=false,bossAttackCooldown=0,ironSwordOwned=false,weaponType="rookie",armorOwned=false,armorEquipped=false,lootCollected=0,guardianHp=180,guardianDefeated=false,guardianAttackCooldown=0;const weaponStats={rookie:{name:"Rookie Sword",damage:20},iron:{name:"Iron Sword",damage:30}};let weaponDamage=weaponStats.rookie.damage;
 const solidBuildings=[{x:-13,z:-12,w:11,d:9},{x:14,z:-13,w:10,d:10},{x:-14,z:13,w:12,d:10},{x:14,z:13,w:10,d:9}];function blocked(px,pz){return solidBuildings.some(b=>Math.abs(px-b.x)<b.w/2+.65&&Math.abs(pz-b.z)<b.d/2+.65)}
 // Save safe, non-sensitive game progress locally on this device.
