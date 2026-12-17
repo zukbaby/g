@@ -1,79 +1,55 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>City Life — Mobile Open World</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101a32"><title>Anime World — First Island</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8ec5d8;font-family:system-ui,Arial;color:#fff;touch-action:none}
-#game{position:fixed;inset:0}canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none}
-.panel{position:absolute;top:14px;left:14px;padding:10px 13px;border:1px solid #ffffff38;border-radius:14px;background:#081a2bd9;backdrop-filter:blur(8px);font-size:13px}
-#title{font-weight:900;letter-spacing:1px;font-size:16px}#sub{opacity:.75;font-size:11px;margin-top:3px}
-#hint{position:absolute;top:14px;right:14px;background:#081a2bd9;border-radius:12px;padding:9px 12px;font-size:11px}
-#joy{position:absolute;left:22px;bottom:24px;width:124px;height:124px;border-radius:50%;background:#07182b77;border:2px solid #ffffff77;pointer-events:auto;touch-action:none}
-#stick{position:absolute;left:37px;top:37px;width:46px;height:46px;border-radius:50%;background:#e8f5ffdd;border:2px solid #1b4771}
-#actions{position:absolute;right:20px;bottom:28px;display:flex;gap:10px;pointer-events:auto}
-.action{border:1px solid #ffffff80;background:#09233ddd;color:white;border-radius:50%;width:66px;height:66px;font-weight:800;font-size:11px}
-#toast{position:absolute;left:50%;bottom:170px;transform:translateX(-50%);padding:8px 13px;background:#081a2bdd;border-radius:12px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .2s}
-@media(min-width:800px){#joy{width:140px;height:140px}#stick{left:44px;top:44px}.panel{font-size:15px}}
-</style>
-</head>
-<body>
-<div id="game"></div>
-<div id="hud">
- <div class="panel"><div id="title">CITY LIFE</div><div id="sub">MOBILE OPEN-WORLD • PROTOTYPE 0.1</div><div style="margin-top:7px">Cash: <b id="cash">$500</b> · District: Downtown</div></div>
- <div id="hint">Explore the city · Find your car</div>
- <div id="joy"><div id="stick"></div></div>
- <div id="actions"><button class="action" id="enter">ENTER<br>CAR</button><button class="action" id="job">QUICK<br>JOB</button></div>
- <div id="toast"></div>
-</div>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const mount=document.querySelector('#game');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x8ec5d8);scene.fog=new THREE.Fog(0x8ec5d8,55,150);
-const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,250);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;mount.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x657b6d,2));
-const sun=new THREE.DirectionalLight(0xffffff,2.1);sun.position.set(-35,60,25);sun.castShadow=true;scene.add(sun);
-const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.86});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(220,220),mat(0x6eaa68));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-function box(w,h,d,x,y,z,color){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
-// Road grid and sidewalks
-for(let z=-80;z<=80;z+=40){box(220,.08,12,0,.05,z,0x303944);for(let x=-100;x<=100;x+=10)box(4,.025,.22,x,.1,z,0xe7dfb5)}
-for(let x=-80;x<=80;x+=40){box(12,.08,220,x,.05,0,0x303944);for(let z=-100;z<=100;z+=10)box(.22,.025,4,x,.1,z,0xe7dfb5)}
-// City blocks
-const colors=[0xd6dce3,0xc5b7a2,0x9fb8c8,0xe1d2bf,0x9da9b4,0xc7cbd0];
-for(let x=-70;x<=70;x+=20)for(let z=-70;z<=70;z+=20){
- if(Math.abs(x)%40===0||Math.abs(z)%40===0)continue;
- const h=8+((Math.abs(x*7+z*3)%5)*3);const w=10+(Math.abs(z)%4);const d=10+(Math.abs(x)%4);
- const b=box(w,h,d,x,h/2,z,colors[Math.abs(x+z)%colors.length]);
- // windows on street-facing front
- for(let yy=2;yy<h-1;yy+=3)for(let xx=-w/2+1;xx<w/2-1;xx+=2.5){const win=new THREE.Mesh(new THREE.BoxGeometry(1.15,1.35,.08),mat(0x5c91a5));win.position.set(x+xx,yy,z+d/2+.06);scene.add(win)}
-}
-// park trees
-for(let i=0;i<18;i++){const x=-32+(i%6)*5,z=24+Math.floor(i/6)*6;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.25,.35,2,7),mat(0x79543a));trunk.position.set(x,1,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.7,8,7),mat(0x367e49));crown.position.set(x,3,z);crown.castShadow=true;scene.add(crown)}
-// player
-const player=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.9,4,8),mat(0x2456a6));body.position.y=1.15;body.castShadow=true;player.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.36,12,10),mat(0x9b6849));head.position.y=2;player.add(head);scene.add(player);player.position.set(0,0,8);
-// car
-const car=new THREE.Group();const chassis=new THREE.Mesh(new THREE.BoxGeometry(2.5,.7,4.2),mat(0x172b47));chassis.position.y=.8;car.add(chassis);const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.8,.85,2),mat(0x6d9aab));cabin.position.set(0,1.48,-.25);car.add(cabin);
-for(const x of [-1.15,1.15])for(const z of [-1.35,1.35]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.25,12),mat(0x17191d));wheel.rotation.z=Math.PI/2;wheel.position.set(x,.42,z);car.add(wheel)}
-car.position.set(7,0,8);scene.add(car);
-let driving=false,cash=500;const cashEl=document.querySelector('#cash'),toast=document.querySelector('#toast');
-function say(t){toast.textContent=t;toast.style.opacity=1;clearTimeout(say.t);say.t=setTimeout(()=>toast.style.opacity=0,1700)}
-const joy=document.querySelector('#joy'),stick=document.querySelector('#stick');let joyVec={x:0,y:0},active=false;
-function joyMove(e){const r=joy.getBoundingClientRect(),p=e.touches?e.touches[0]:e;let dx=p.clientX-(r.left+r.width/2),dy=p.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),max=42;if(len>max){dx=dx/len*max;dy=dy/len*max}joyVec={x:dx/max,y:dy/max};stick.style.transform=`translate(${dx}px,${dy}px)`}
-function joyEnd(){active=false;joyVec={x:0,y:0};stick.style.transform='translate(0,0)'}
-joy.addEventListener('pointerdown',e=>{active=true;joy.setPointerCapture(e.pointerId);joyMove(e)});joy.addEventListener('pointermove',e=>{if(active)joyMove(e)});joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
-document.querySelector('#enter').onclick=()=>{if(player.position.distanceTo(car.position)<5){driving=!driving;say(driving?'You are driving. Explore!':'You left the car.')}else say('Walk closer to your car first.')};
-document.querySelector('#job').onclick=()=>{cash+=100;cashEl.textContent='$'+cash;say('Quick delivery completed! +$100')};
-const keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
-let mx=joyVec.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),mz=joyVec.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
-const obj=driving?car:player;const speed=driving?13:6;const v=new THREE.Vector3(mx,0,mz);if(v.length()>1)v.normalize();obj.position.x+=v.x*speed*dt;obj.position.z+=v.z*speed*dt;if(v.length()>.05)obj.rotation.y=Math.atan2(v.x,v.z);
-const target=obj.position;camera.position.lerp(new THREE.Vector3(target.x+17,20,target.z+22),.07);camera.lookAt(target.x,0,target.z);
-renderer.render(scene,camera)}
-requestAnimationFrame(animate);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-say('Welcome to Downtown. Explore!');
-</script>
-</body></html>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101a32;font-family:system-ui,Arial;touch-action:none}canvas{display:block;width:100%;height:100%;image-rendering:auto}#hud{position:fixed;inset:0;pointer-events:none;color:#fff}.panel{position:absolute;left:12px;top:calc(10px + env(safe-area-inset-top));padding:9px 12px;background:#101a32dc;border:1px solid #ffffff35;border-radius:13px;min-width:174px;font-size:12px;box-shadow:0 5px 20px #0005}.brand{font-weight:950;letter-spacing:1.5px;color:#ffd66b;font-size:16px}.muted{opacity:.75;font-size:10px}.bar{height:7px;background:#34415b;border-radius:9px;overflow:hidden;margin-top:4px}.fill{height:100%;width:100%;background:#ed6576}.energy{background:#55c9ef}.xp{background:#ffd66b}#quest{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));width:min(205px,48vw);padding:10px;background:#101a32dc;border:1px solid #ffffff35;border-radius:13px;font-size:11px}#quest strong{color:#ffd66b}#toast{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);padding:9px 14px;border-radius:12px;background:#101a32ed;border:1px solid #ffffff40;font-size:12px;opacity:0;transition:opacity .2s;white-space:nowrap}#joystick{position:absolute;left:18px;bottom:calc(20px + env(safe-area-inset-bottom));width:118px;height:118px;border-radius:50%;background:#152441aa;border:2px solid #ffffff55;pointer-events:auto;touch-action:none}#nub{position:absolute;left:35px;top:35px;width:44px;height:44px;border-radius:50%;background:#f2e8d5;border:2px solid #243a61;box-shadow:0 3px 8px #0007}#buttons{position:absolute;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,65px);gap:9px;pointer-events:auto}.act{width:65px;height:58px;border:1px solid #ffffff66;border-radius:16px;background:#172849eF;color:#fff;font-weight:850;font-size:10px;box-shadow:0 4px 10px #0006}.act:active{transform:scale(.95);background:#31517c}#help{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:9px;color:#fff9;text-align:center;white-space:nowrap}@media(min-width:800px){#joystick{width:140px;height:140px}#nub{left:44px;top:44px}#buttons{grid-template-columns:repeat(2,74px)}.act{width:74px;height:64px}}
+</style></head><body>
+<canvas id="world"></canvas><div id="hud">
+<div class="panel"><div class="brand">ANIME WORLD</div><div class="muted">FIRST ISLAND • BUILD 0.2</div><div style="margin-top:7px">HP <b id="hptext">100/100</b><div class="bar"><div id="hp" class="fill"></div></div></div><div>Energy <b id="enText">50/50</b><div class="bar"><div id="en" class="fill energy"></div></div></div><div style="margin-top:6px">Lv. <b id="level">1</b> · <b id="coins">100</b> coins</div><div class="bar"><div id="xp" class="fill xp" style="width:0%"></div></div></div>
+<div id="quest"><strong>MAIN QUEST</strong><div id="questText" style="margin-top:4px">Speak to Captain Rhea at the village dock.</div><div class="muted" id="questProgress">0 / 1</div></div><div id="toast"></div>
+<div id="joystick"><div id="nub"></div></div><div id="buttons"><button class="act" id="attack">SWORD<br>ATTACK</button><button class="act" id="interact">TALK / USE</button><button class="act" id="dodge">DODGE</button><button class="act" id="skill">WIND SLASH<br><small>ENERGY 15</small></button></div><div id="help">Move: joystick / WASD · Talk to people · Defeat the training raiders</div></div>
+<script>
+(()=>{'use strict';
+const c=document.getElementById('world'),ctx=c.getContext('2d');let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(devicePixelRatio||1,1.6);W=innerWidth;H=innerHeight;c.width=Math.floor(W*DPR);c.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);resize();
+const TILE=48,MAP_W=58,MAP_H=42,worldW=MAP_W*TILE,worldH=MAP_H*TILE;
+const terrain=[];for(let y=0;y<MAP_H;y++){terrain[y]=[];for(let x=0;x<MAP_W;x++){const nx=(x-29)/28,ny=(y-21)/20,d=Math.sqrt(nx*nx+ny*ny);terrain[y][x]=d>.91?'water':d>.82?'sand':((x*13+y*7)%17<3?'flowers':'grass')}}
+const props=[],npcs=[],enemies=[],effects=[];function rand(seed){let t=Math.sin(seed*127.1+311.7)*43758.5453;return t-Math.floor(t)}
+// island vegetation and rocks
+for(let i=0;i<210;i++){let x=100+rand(i+3)*(worldW-200),y=100+rand(i+900)*(worldH-200),tx=Math.floor(x/TILE),ty=Math.floor(y/TILE);if(terrain[ty]?.[tx]==='grass'&&!(x>worldW*.36&&x<worldW*.64&&y>worldH*.36&&y<worldH*.65))props.push({x,y,type:rand(i+33)>.18?'tree':'rock',s:.7+rand(i+55)*.7})}
+// village plaza and buildings
+const buildings=[{x:worldW*.43,y:worldH*.43,w:170,h:125,color:'#d77b54',name:'DOCKSIDE INN'},{x:worldW*.57,y:worldH*.43,w:145,h:115,color:'#8b91c8',name:'ITEM SHOP'},{x:worldW*.49,y:worldH*.58,w:185,h:115,color:'#c69b5b',name:'HARBOR GUILD'}];
+const player={x:worldW*.49,y:worldH*.69,face:0,hp:100,maxHp:100,energy:50,maxEnergy:50,coins:100,xp:0,level:1,speed:190,anim:0,attack:0,dodge:0,invuln:0};
+const names=['Captain Rhea','Milo the Trader','Toma the Sailor','Village Guard'];buildings.forEach((b,i)=>props.push({type:'building',...b}));
+for(let i=0;i<9;i++)npcs.push({x:worldW*.35+rand(i+11)*worldW*.3,y:worldH*.38+rand(i+21)*worldH*.29,name:names[i%4],kind:i===0?'quest':i===1?'merchant':'villager',phase:rand(i+30)*6,homeX:worldW*.35+rand(i+11)*worldW*.3,homeY:worldH*.38+rand(i+21)*worldH*.29});
+for(let i=0;i<8;i++)enemies.push({x:worldW*.18+rand(i+101)*worldW*.65,y:worldH*.16+rand(i+201)*worldH*.19,hp:45,maxHp:45,phase:rand(i+301)*6,alive:true,name:'Rogue Raider'});
+let questDone=0,coins=100,xp=0,level=1,energy=50,hp=100;let keys={},joy={x:0,y:0},last=performance.now(),cam={x:0,y:0},toastTimer=0;
+const el=id=>document.getElementById(id);function say(t){el('toast').textContent=t;el('toast').style.opacity=1;toastTimer=2.1}
+function hud(){el('hptext').textContent=Math.ceil(hp)+'/100';el('hp').style.width=hp+'%';el('enText').textContent=Math.floor(energy)+'/50';el('en').style.width=energy*2+'%';el('coins').textContent=coins;el('level').textContent=level;el('xp').style.width=(xp/100*100)+'%';el('questText').textContent=questDone?'Help the village: defeat 3 Rogue Raiders.':'Speak to Captain Rhea at the village dock.';el('questProgress').textContent=questDone?Math.min(3,enemies.filter(e=>!e.alive).length)+' / 3 raiders':'0 / 1'}hud();
+function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function drawCharacter(x,y,color,hair,phase,dir=0,isPlayer=false){const bob=Math.sin(phase*8)*2;ctx.save();ctx.translate(x,y+bob);ctx.fillStyle='#17243b55';ctx.beginPath();ctx.ellipse(0,17,13,5,0,0,Math.PI*2);ctx.fill();ctx.translate(0,-4);
+ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(-10,-5,20,22,6);ctx.fill();ctx.fillStyle='#e9b58e';ctx.beginPath();ctx.arc(0,-16,9,0,Math.PI*2);ctx.fill();ctx.fillStyle=hair;ctx.beginPath();ctx.moveTo(-9,-20);ctx.lineTo(-8,-30);ctx.lineTo(-2,-25);ctx.lineTo(2,-32);ctx.lineTo(8,-24);ctx.lineTo(10,-17);ctx.lineTo(6,-18);ctx.lineTo(3,-23);ctx.lineTo(-3,-19);ctx.closePath();ctx.fill();ctx.fillStyle='#243047';ctx.fillRect(-5,-17,2,2);ctx.fillRect(3,-17,2,2);
+ctx.strokeStyle='#f5d7a0';ctx.lineWidth=3;ctx.beginPath();let swing=Math.sin(phase*10)*4;ctx.moveTo(-5,15);ctx.lineTo(-7+swing,23);ctx.moveTo(5,15);ctx.lineTo(7-swing,23);ctx.stroke();
+if(isPlayer){ctx.strokeStyle='#f9dc8b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(20, -13);ctx.stroke();ctx.fillStyle='#fff0bc';ctx.beginPath();ctx.arc(20,-13,2,0,7);ctx.fill()}
+ctx.restore()}
+function draw(){ctx.clearRect(0,0,W,H);cam.x=Math.max(0,Math.min(worldW-W,player.x-W/2));cam.y=Math.max(0,Math.min(worldH-H,player.y-H/2));ctx.save();ctx.translate(-cam.x,-cam.y);
+for(let y=Math.max(0,Math.floor(cam.y/TILE));y<Math.min(MAP_H,Math.ceil((cam.y+H)/TILE)+1);y++)for(let x=Math.max(0,Math.floor(cam.x/TILE));x<Math.min(MAP_W,Math.ceil((cam.x+W)/TILE)+1);x++){const t=terrain[y][x],colors={water:'#397fa4',sand:'#e5c58b',grass:'#579b68',flowers:'#65a875'};ctx.fillStyle=colors[t];ctx.fillRect(x*TILE,y*TILE,TILE+1,TILE+1);if(t==='water'){ctx.strokeStyle='#a5e2e5aa';ctx.lineWidth=1;let wave=(performance.now()/500+x*7+y*3)%30;ctx.beginPath();ctx.moveTo(x*TILE+8,y*TILE+wave);ctx.lineTo(x*TILE+24,y*TILE+wave);ctx.stroke()}if(t==='flowers'){ctx.fillStyle='#f8e3a0';ctx.fillRect(x*TILE+13,y*TILE+18,3,3);ctx.fillRect(x*TILE+32,y*TILE+35,3,3)}}
+for(const p of props){if(p.type==='tree'){ctx.fillStyle='#80543a';ctx.fillRect(p.x-4,p.y-2,8,17);ctx.fillStyle='#286b4a';ctx.beginPath();ctx.arc(p.x,p.y-8,15*p.s,0,7);ctx.fill();ctx.fillStyle='#45935b';ctx.beginPath();ctx.arc(p.x-6,p.y-13,8*p.s,0,7);ctx.fill()}else if(p.type==='rock'){ctx.fillStyle='#77828a';ctx.beginPath();ctx.ellipse(p.x,p.y,10*p.s,7*p.s,-.3,0,7);ctx.fill()}else{rounded(p.x,p.y,p.w,p.h,9,p.color);ctx.fillStyle='#59453c';ctx.fillRect(p.x+p.w*.38,p.y+p.h-34,28,34);ctx.fillStyle='#ffe3a6';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText(p.name,p.x+p.w/2,p.y-7);ctx.fillStyle='#f5d9a6';ctx.fillRect(p.x+12,p.y+22,23,20);ctx.fillRect(p.x+p.w-35,p.y+22,23,20)}}
+for(const n of npcs){drawCharacter(n.x,n.y,'#e4e8ef',n.kind==='quest'?'#e8a34a':'#513d68',n.phase);ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText(n.name,n.x,n.y-34);if(n.kind==='quest'&&!questDone){ctx.fillStyle='#ffd66b';ctx.font='bold 17px system-ui';ctx.fillText('!',n.x,n.y-42)}}
+for(const e of enemies){if(!e.alive)continue;drawCharacter(e.x,e.y,'#a84d59','#342b43',e.phase);ctx.fillStyle='#241b2a';ctx.fillRect(e.x-15,e.y-35,30,4);ctx.fillStyle='#f06c75';ctx.fillRect(e.x-15,e.y-35,30*e.hp/e.maxHp,4)}
+drawCharacter(player.x,player.y,'#3974c9','#17243d',player.anim,true,true);
+for(const fx of effects){ctx.globalAlpha=Math.max(0,fx.life/fx.max);ctx.strokeStyle=fx.color;ctx.lineWidth=4;ctx.beginPath();ctx.arc(fx.x,fx.y,fx.r*(1-fx.life/fx.max)+5,fx.a,fx.a+Math.PI*1.25);ctx.stroke();ctx.globalAlpha=1}
+ctx.restore();if(player.hp<100){ctx.fillStyle='#1c263b';ctx.fillRect(W/2-35,H/2-35,70,5);ctx.fillStyle='#ed6576';ctx.fillRect(W/2-35,H/2-35,70*player.hp/100,5)}}
+function nearest(list,max){let best=null,bd=max;for(const a of list){if(a.alive===false)continue;let d=Math.hypot(a.x-player.x,a.y-player.y);if(d<bd){best=a;bd=d}}return best}
+function interact(){let n=nearest(npcs,62);if(n){if(n.kind==='quest'&&!questDone){questDone=1;say('Captain Rhea: Raiders are troubling our island. Defeat three!');}else if(n.kind==='merchant')say('Trader Milo: The item shop is being prepared.');else say(n.name+': The sea is full of mysteries.');hud();return}let b=buildings.find(b=>player.x>b.x-20&&player.x<b.x+b.w+20&&player.y>b.y-30&&player.y<b.y+b.h+35);if(b){say(b.name+' — this location is being prepared.');return}say('Nothing to interact with nearby.')}
+function hit(power,range){let targets=enemies.filter(e=>e.alive&&Math.hypot(e.x-player.x,e.y-player.y)<range);if(!targets.length){say('Your attack missed!');return}for(const e of targets){e.hp-=power;effects.push({x:e.x,y:e.y,r:28,a:Math.random()*4,life:.28,max:.28,color:'#ffe28a'});if(e.hp<=0){e.alive=false;coins+=20;xp+=25;say('Raider defeated! +20 coins · +25 XP');if(xp>=100){xp-=100;level++;say('LEVEL UP! You reached level '+level)}if(questDone&&enemies.filter(q=>!q.alive).length>=3)say('Quest complete! Island defender reward: +150 coins');}}hud()}
+function attack(){player.attack=.28;hit(18,68)}function skill(){if(energy<15){say('Not enough energy!');return}energy-=15;player.attack=.5;hit(32,125);effects.push({x:player.x+Math.cos(player.face)*40,y:player.y+Math.sin(player.face)*40,r:85,a:-1,life:.45,max:.45,color:'#8be9ff'});hud()}
+function bindBtn(id,fn){el(id).addEventListener('pointerdown',e=>{e.preventDefault();fn()})}bindBtn('attack',attack);bindBtn('interact',interact);bindBtn('dodge',()=>{player.dodge=.22;player.invuln=.35;player.x+=Math.cos(player.face)*38;player.y+=Math.sin(player.face)*38});bindBtn('skill',skill);
+const joyEl=el('joystick'),nub=el('nub');let joyActive=false;function joyMove(e){const r=joyEl.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,len=Math.hypot(dx,dy),m=38,k=len>m?m/len:1;joy.x=dx*k/m;joy.y=dy*k/m;nub.style.transform='translate('+dx*k+'px,'+dy*k+'px)'}function joyEnd(){joyActive=false;joy.x=joy.y=0;nub.style.transform='translate(0,0)'}joyEl.addEventListener('pointerdown',e=>{joyActive=true;joyEl.setPointerCapture(e.pointerId);joyMove(e)});joyEl.addEventListener('pointermove',e=>{if(joyActive)joyMove(e)});joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '){e.preventDefault();attack()}if(e.key.toLowerCase()==='e')interact()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function loop(now){const dt=Math.min(.04,(now-last)/1000);last=now;let dx=joy.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dy=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),len=Math.hypot(dx,dy);if(len>1){dx/=len;dy/=len}if(len>.05){player.face=Math.atan2(dy,dx);player.x+=dx*player.speed*dt*(player.dodge?1.8:1);player.y+=dy*player.speed*dt*(player.dodge?1.8:1);player.anim+=dt*8}else player.anim+=dt*2;
+player.x=Math.max(35,Math.min(worldW-35,player.x));player.y=Math.max(35,Math.min(worldH-35,player.y));player.attack=Math.max(0,player.attack-dt);player.dodge=Math.max(0,player.dodge-dt);player.invuln=Math.max(0,player.invuln-dt);energy=Math.min(50,energy+dt*3);
+for(const n of npcs){n.phase+=dt;const tx=n.homeX+Math.sin(now/1800+n.phase)*22,ty=n.homeY+Math.cos(now/2100+n.phase)*14;n.x+=(tx-n.x)*dt*.65;n.y+=(ty-n.y)*dt*.65}
+for(const e of enemies){if(!e.alive)continue;e.phase+=dt;let d=Math.hypot(player.x-e.x,player.y-e.y);if(d<175){e.x+=(player.x-e.x)/Math.max(1,d)*35*dt;e.y+=(player.y-e.y)/Math.max(1,d)*35*dt;if(d<28&&player.invuln<=0){hp=Math.max(0,hp-12*dt);if(hp===0){hp=100;player.x=worldW*.49;player.y=worldH*.69;coins=Math.max(0,coins-15);say('You recovered at the village. -15 coins');hud()}}}else{e.x+=Math.sin(now/1200+e.phase)*10*dt;e.y+=Math.cos(now/1300+e.phase)*10*dt}}
+for(let i=effects.length-1;i>=0;i--){effects[i].life-=dt;if(effects[i].life<=0)effects.splice(i,1)}if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)el('toast').style.opacity=0}if(Math.floor(now/250)!==Math.floor((now-dt*1000)/250))hud();draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+say('Welcome to Dawnreach Island! Find Captain Rhea.');
+})();
+</script></body></html>
