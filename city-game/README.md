@@ -6,6 +6,7 @@ This project folder contains the playable 3D anime-inspired RPG prototype. It is
 Open `index.html` in a modern mobile browser with an internet connection. Three.js is loaded from a CDN, so the browser needs internet access. No APK has been built yet.
 
 ## Current playable features
+- Live objective guidance (Build 1.7): a floating golden 3D marker points toward the current goal. It guides players to Captain Rhea, the nearest active Raider, the Iron Warden, and inside Crystal Hollow to the Guardian, Ancient Relic and return portal. The HUD shows the objective name and approximate distance.
 - Crystal Hollow dungeon: use the glowing blue portal on the island's eastern side to enter a separate crystal cave arena. Explore its cave floor, rock walls and glowing crystal formations, then use the cave portal to return to Dawnreach.
 - Crystal Hollow Guardian encounter: a separate 180-HP dungeon guardian patrols the cave, pursues the player, and attacks with its own cooldown. The shared boss HUD changes to show the Guardian while inside the dungeon. Defeating it grants 300 coins, one tonic and 100 XP; its health and defeat state persist in the local save.
 - Ancient Relic side objective: find the relic chest inside Crystal Hollow. Recovering it grants 250 coins, one healing tonic and 75 XP. The relic stays collected after reload, and the saved player location remembers which zone they were exploring.
