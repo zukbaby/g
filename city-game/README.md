@@ -7,6 +7,7 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 
 ## Current playable features
 - Crystal Hollow dungeon: use the glowing blue portal on the island's eastern side to enter a separate crystal cave arena. Explore its cave floor, rock walls and glowing crystal formations, then use the cave portal to return to Dawnreach.
+- Crystal Hollow Guardian encounter: a separate 180-HP dungeon guardian patrols the cave, pursues the player, and attacks with its own cooldown. The shared boss HUD changes to show the Guardian while inside the dungeon. Defeating it grants 300 coins, one tonic and 100 XP; its health and defeat state persist in the local save.
 - Ancient Relic side objective: find the relic chest inside Crystal Hollow. Recovering it grants 250 coins, one healing tonic and 75 XP. The relic stays collected after reload, and the saved player location remembers which zone they were exploring.
 - Three Raider classes: quick, lighter Scouts; balanced Guards; and slower, tougher Brutes. Each class has its own health pool, movement speed, contact damage, size and overhead health-bar label.
 - Interactive Adventurer Bag panel showing equipped weapon, attack power, healing tonic count, coins, level, treasure progress and raider progress; press BAG / GEAR or the I key to open it. The bag pauses gameplay while open.
@@ -37,7 +38,7 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 ## Controls
 - Move: touch joystick or WASD / arrow keys.
 - Sword attack: SWORD ATTACK.
-- Talk / use: TALK / USE (speak to Captain Rhea, interact with the Iron Warden, enter/leave Crystal Hollow and collect the Ancient Relic).
+- Talk / use: TALK / USE (speak to Captain Rhea, interact with the Iron Warden, enter/leave Crystal Hollow and collect the Ancient Relic). The Crystal Guardian becomes active in the cave; use sword attacks or Wind Slash to defeat it.
 - Dodge: DODGE.
 - Special skill: WIND SLASH.
 - Sprint: RUN: OFF / RUN: ON (uses energy while moving).
@@ -46,7 +47,7 @@ Open `index.html` in a modern mobile browser with an internet connection. Three.
 - Minimap: top-down island radar at the lower-right of the screen; player is centered.
 
 ## Development status
-Build 1.5 adds Crystal Hollow, a separate cave dungeon zone, a return portal and a save-persistent Ancient Relic reward. Build 1.4 adds three distinct Raider enemy classes with different health, speed, damage and size. Build 1.3 adds XP-based level progression. Build 1.2 added collectible, save-persistent enemy loot drops. Build 1.1 added equipable Traveler Armor with a 130 HP maximum and incoming-damage reduction, alongside the existing weapon progression. This remains a browser prototype; no Android APK or online multiplayer is available yet.
+Build 1.6 adds a live Crystal Hollow Guardian encounter with its own health, pursuit and attack behavior, a dungeon boss HUD, combat rewards and save-persistent defeat state. Build 1.5 adds Crystal Hollow, a separate cave dungeon zone, a return portal and a save-persistent Ancient Relic reward. Build 1.4 adds three distinct Raider enemy classes with different health, speed, damage and size. Build 1.3 adds XP-based level progression. Build 1.2 added collectible, save-persistent enemy loot drops. Build 1.1 added equipable Traveler Armor with a 130 HP maximum and incoming-damage reduction, alongside the existing weapon progression. This remains a browser prototype; no Android APK or online multiplayer is available yet.
 
 This is an early single-player browser prototype, not a finished game and not an Android APK. The current character meshes are simple 3D placeholders and do not yet match the user's requested reference body style. The reference image needs to be supplied again before that exact body design can be implemented. The character meshes remain placeholders and do not yet match the requested reference body style. Terrain and building collision are still basic. Weapon swapping, gear stats, additional bosses, boats, multiple islands, multiplayer, server-backed accounts, secure admin tools and platform-compliant purchases are not implemented yet.
 
